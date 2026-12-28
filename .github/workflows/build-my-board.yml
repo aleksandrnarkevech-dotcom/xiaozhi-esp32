@@ -14,6 +14,7 @@ jobs:
 
       - name: Build firmware
         run: |
+          unset CONFIG
           . /opt/esp/idf/export.sh
           python3 scripts/release.py bread-compact-wifi-lcd
 
