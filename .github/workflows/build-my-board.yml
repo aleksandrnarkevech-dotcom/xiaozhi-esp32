@@ -11,11 +11,14 @@ jobs:
         uses: actions/checkout@v4
         with:
           submodules: recursive
+
       - name: Build firmware
-        run: python3 scripts/release.py bread-compact-wifi-lcd
+        run: |
+          . /opt/esp/idf/export.sh
+          python3 scripts/release.py bread-compact-wifi-lcd
+
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: xiaozhi-st7735
           path: releases/*
-
