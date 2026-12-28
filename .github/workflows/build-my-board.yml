@@ -14,8 +14,9 @@ jobs:
 
       - name: Build firmware
         run: |
+          export CONFIG=sdkconfig
           . /opt/esp/idf/export.sh
-          python3 scripts/build.py bread-compact-wifi-lcd
+          python3 scripts/build.py bread-compact-wifi-lcd --language ru-RU --zip
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
