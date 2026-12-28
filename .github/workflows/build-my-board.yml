@@ -1,26 +1,21 @@
 name: Build My Board
-
 on:
   workflow_dispatch:
-
 jobs:
   build:
     runs-on: ubuntu-latest
+    container:
+      image: espressif/idf:v5.4
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
           submodules: recursive
-
-      - name: Build Xiaozhi Firmware
-        uses: espressif/esp-idf-ci-action@v1
-        with:
-          esp_idf_version: v5.4
-          target: esp32s3
-          command: python scripts/release.py bread-compact-wifi-lcd
-
-      - name: Upload Firmware
+      - name: Build firmware
+        run: python3 scripts/release.py bread-compact-wifi-lcd
+      - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: firmware-st7735
+          name: xiaozhi-st7735
           path: releases/*
+
